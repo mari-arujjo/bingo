@@ -187,6 +187,44 @@ button:disabled {
   top: 26px;
   transform: scaleX(-1) rotate(-6deg);
 }
+.cat-top {
+  width: 84px;
+  left: 250px;
+  top: 12px;
+  transform-origin: bottom center;
+  animation: cat-stretch-bounce 6s ease-in-out infinite;
+}
+/* gatinho cinza: senta um pouquinho e passa a maior parte do tempo se espreguiçando */
+.cat-stretchy .pose-sit {
+  animation: cat-pose-sit 6s step-end infinite;
+}
+.cat-stretchy .pose-stretch {
+  opacity: 0;
+  animation: cat-pose-stretch 6s step-end infinite;
+}
+@keyframes cat-pose-sit {
+  0% { opacity: 1; }
+  30% { opacity: 0; }
+  92% { opacity: 1; }
+}
+@keyframes cat-pose-stretch {
+  0% { opacity: 0; }
+  30% { opacity: 1; }
+  92% { opacity: 0; }
+}
+@keyframes cat-stretch-bounce {
+  0%, 22% { transform: rotate(5deg); }
+  28% { transform: rotate(5deg) scale(1.08, 0.86); }
+  30% { transform: rotate(0deg) scale(0.94, 1.06); }
+  36% { transform: rotate(0deg) scale(1.08, 0.96); }
+  46% { transform: rotate(0deg) scale(1.26, 0.9); }
+  58% { transform: rotate(0deg) scale(1.16, 0.94); }
+  70% { transform: rotate(0deg) scale(1.28, 0.88); }
+  84% { transform: rotate(0deg) scale(1.2, 0.92); }
+  90% { transform: rotate(0deg) scale(1, 1); }
+  92% { transform: rotate(5deg) scale(0.95, 1.06); }
+  96%, 100% { transform: rotate(5deg); }
+}
 .board-cat {
   width: 110px;
   right: 70px;
@@ -194,6 +232,78 @@ button:disabled {
   z-index: 3;
   transform-origin: bottom center;
   animation: peek 6s ease-in-out infinite;
+}
+
+/* ---------- bonequinha da Mari passeando ---------- */
+.mari-track {
+  position: fixed;
+  z-index: 4;
+  pointer-events: none;
+  /* left e width vêm do Mari.jsx (entre o gatinho branco e a cartela) */
+  left: 180px;
+  width: 600px;
+  bottom: 6px;
+  height: 150px;
+}
+.mari {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 80px;
+  animation: mari-walk 28s linear infinite;
+}
+.mari-flip {
+  animation: mari-flip 28s step-end infinite;
+}
+.mari-body {
+  display: block;
+  width: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 6px 8px rgba(70, 40, 50, 0.2));
+  animation: mari-bob 0.6s ease-in-out infinite;
+}
+.mari-outline,
+.mari-outline * {
+  stroke: #fffdf8 !important;
+  stroke-width: 11 !important;
+  fill: #fffdf8 !important;
+}
+.mari-leg,
+.mari-arm {
+  transform-box: fill-box;
+  transform-origin: top center;
+  animation: mari-swing 0.6s ease-in-out infinite alternate;
+}
+.mari-leg-r,
+.mari-arm-l {
+  animation-direction: alternate-reverse;
+}
+.mari-arm {
+  animation-name: mari-swing-arm;
+}
+@keyframes mari-walk {
+  0% { left: 0; }
+  46% { left: calc(100% - 80px); }
+  50% { left: calc(100% - 80px); }
+  96% { left: 0; }
+  100% { left: 0; }
+}
+@keyframes mari-flip {
+  0% { transform: scaleX(1); }
+  48% { transform: scaleX(-1); }
+  98% { transform: scaleX(1); }
+}
+@keyframes mari-bob {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-4px) rotate(2deg); }
+}
+@keyframes mari-swing {
+  from { transform: rotate(-14deg); }
+  to { transform: rotate(14deg); }
+}
+@keyframes mari-swing-arm {
+  from { transform: rotate(-10deg); }
+  to { transform: rotate(10deg); }
 }
 
 /* ---------- layout ---------- */
@@ -920,6 +1030,9 @@ button:disabled {
   .cat-right {
     width: 110px;
   }
+  .cat-top {
+    width: 80px;
+  }
 }
 @media (max-width: 900px) {
   .app {
@@ -933,7 +1046,9 @@ button:disabled {
   .balloons,
   .stars,
   .cat-left,
-  .cat-right {
+  .cat-right,
+  .cat-top,
+  .mari-track {
     display: none;
   }
   .app {
@@ -956,6 +1071,13 @@ button:disabled {
 
 @media (prefers-reduced-motion: reduce) {
   .balloon-wrap,
+  .cat-stretchy .pose-sit,
+  .cat-stretchy .pose-stretch,
+  .mari,
+  .mari-flip,
+  .mari-body,
+  .mari-leg,
+  .mari-arm,
   .cat {
     animation: none;
   }

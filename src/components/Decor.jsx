@@ -115,6 +115,7 @@ export default function Decor() {
       <Balloons className="balloons-right" />
       <Cat hat className="cat-left" />
       <Cat fill="#d9d6dc" stripes sleepy className="cat-right" />
+      <Cat variant="stretchy" fill="#6b6672" className="cat-top" />
     </div>
   )
 }

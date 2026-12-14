@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import Cage from './components/Cage.jsx'
 import Decor from './components/Decor.jsx'
 import Cat from './components/Cat.jsx'
+import Mari from './components/Mari.jsx'
 import { bestFemale, createSfx, isFemale, ptVoices, speak } from './sfx.js'
 import { THEMES, createMusic } from './music.js'
 
@@ -344,6 +345,7 @@ export default function App() {
   return (
     <>
       <Decor />
+      <Mari />
       <main className="app">
         <section className="left">
           <div className="cage-wrap">

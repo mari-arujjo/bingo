@@ -53,8 +53,57 @@ function Body({ fill, variant }) {
   )
 }
 
+// pose de espreguiçar: bumbum pra cima, patinhas da frente esticadas no chão
+function Stretch({ fill, stripes }) {
+  return (
+    <>
+      <path d="M106 80 Q124 56 114 36 Q110 30 106 34" fill="none" strokeWidth="5" />
+      <path d="M46 114 Q66 74 100 70 Q118 72 112 98 L110 132 L96 132 L95 106 Q80 110 64 128 Z" fill={fill} />
+      <path d="M100 132 L100 116 M105 132 L105 116" strokeWidth="2.5" />
+      <g transform="translate(-20 40) rotate(-12 60 55)">
+        <Head fill={fill} stripes={stripes} sleepy />
+        <ellipse cx="60" cy="74" rx="4" ry="5" fill="#e2589b" strokeWidth="2" />
+      </g>
+      {/* patinhas esticadas na frente da cabeça */}
+      <path d="M58 122 L-2 123 Q-12 128 -3 133 L60 133 Z" fill={fill} />
+      <path d="M0 126 L0 132 M6 126 L6 132" strokeWidth="2" />
+    </>
+  )
+}
+
 export default function Cat({ variant = 'sit', fill = '#fffdf8', stripes, hat, sleepy, className, style }) {
   const h = variant === 'peek' ? 96 : 138
+  if (variant === 'stretchy') {
+    const sit = (
+      <>
+        <Body fill={fill} />
+        <Head fill={fill} stripes={stripes} />
+      </>
+    )
+    const stretch = <Stretch fill={fill} stripes={stripes} />
+    return (
+      <svg
+        className={`cat cat-stretchy ${className || ''}`}
+        style={style}
+        viewBox={`4 -6 112 ${h + 6}`}
+        fill="none"
+        stroke={INK}
+        strokeWidth="4"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden="true"
+      >
+        <g className="pose-sit">
+          <g className="cat-outline">{sit}</g>
+          {sit}
+        </g>
+        <g className="pose-stretch">
+          <g className="cat-outline">{stretch}</g>
+          {stretch}
+        </g>
+      </svg>
+    )
+  }
   const parts = (
     <>
       <Body fill={fill} variant={variant} />
