@@ -27,6 +27,8 @@ body {
     url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .35 0 0 0 0 .27 0 0 0 .38 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
     radial-gradient(ellipse at 50% 40%, #f3eadc 0%, #e6d8c3 100%);
   overflow-x: hidden;
+  /* em telas grandes, tudo cresce junto (--z vem do main.jsx) */
+  zoom: var(--z, 1);
 }
 
 button {
@@ -199,7 +201,7 @@ button:disabled {
   position: relative;
   z-index: 1;
   max-width: 1380px;
-  min-height: 100vh;
+  min-height: calc(100vh / var(--z, 1));
   margin: 0 auto;
   padding: 120px 40px 40px 130px;
   display: grid;
