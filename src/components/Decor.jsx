@@ -1,4 +1,5 @@
 import Cat from './Cat.jsx'
+import TabbyCat from './TabbyCat.jsx'
 
 export function Bunting({ className }) {
   return (
@@ -102,8 +103,10 @@ function Sparkles() {
   )
 }
 
-export default function Decor() {
+// bingo: enquanto a tela de BINGO! está aberta, os gatinhos rajado e preto sobem por cima dela e comemoram
+export default function Decor({ bingo }) {
   return (
+    <>
     <div className="decor" aria-hidden="true">
       <Sparkles />
       <Balloons className="balloons-left" />
@@ -113,9 +116,13 @@ export default function Decor() {
         <DoodleStar style={{ width: 74, left: 95, top: 100, transform: 'rotate(10deg)' }} className="dstar" />
       </div>
       <Balloons className="balloons-right" />
-      <Cat hat className="cat-left" />
-      <Cat fill="#d9d6dc" stripes sleepy className="cat-right" />
-      <Cat variant="stretchy" fill="#6b6672" className="cat-top" />
+      <Cat variant="stretchy" fill="#d9d6dc" className="cat-top" />
     </div>
+    {/* camada própria pros gatinhos rajado e preto: ficam acima do escurecido do BINGO! */}
+    <div className={`decor decor-front${bingo ? ' party' : ''}`} aria-hidden="true">
+      <TabbyCat hat party className="cat-left" />
+      <Cat fill="#6b6672" stripes wag party hat className="cat-right" />
+    </div>
+    </>
   )
 }

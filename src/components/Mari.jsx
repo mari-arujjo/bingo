@@ -1,12 +1,26 @@
-import { useLayoutEffect, useRef } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 
-// Bonequinha da Mari no mesmo estilo rabisco dos gatinhos:
-// cabelo cacheado escuro, blusinha branca, jardineira jeans e um coco gelado.
+// Bonequinha da Mari no mesmo estilo rabisco dos gatinhos, de apresentadora do bingo:
+// cabelo cacheado escuro, chapéu de festa rosa, blusinha branca, jardineira jeans, microfone
+// numa mão e uma bolinha de bingo na outra. Quando a voz canta o número, ela para e fala no microfone.
 const INK = '#1d1a1a'
 const PINK = '#e2589b'
+const DENIM = '#8fb3d9'
 const SKIN = '#ecbf9c'
 const HAIR = '#3b2621'
-const DENIM = '#8fb3d9'
+const MIC = '#4a4650'
+
+function Mic({ x, y, angle }) {
+  // microfone de mão: cabo preto e cabeça de grade, apontando pra cima no ângulo dado
+  return (
+    <g transform={`translate(${x} ${y}) rotate(${angle})`}>
+      <path d="M-2 0 L2 0 L1.5 14 L-1.5 14 Z" fill={INK} strokeWidth="2" />
+      <circle cx="0" cy="-4" r="5.5" fill={MIC} strokeWidth="2.2" />
+      <path d="M-3.5 -6 L3.5 -6 M-4 -3 L4 -3 M-2 -8.5 L2 -8.5" stroke="#9c97a3" strokeWidth="1.2" />
+      <path d="M-2.5 0.5 L2.5 0.5" stroke={PINK} strokeWidth="2" />
+    </g>
+  )
+}
 
 function Parts() {
   return (
@@ -25,19 +39,20 @@ function Parts() {
       {/* pescoço */}
       <path d="M55 80 L55 92 L65 92 L65 80" fill={SKIN} />
 
-      {/* braços (balançam andando) */}
+      {/* braço esquerdo com a bolinha de bingo (balança andando) */}
       <g className="mari-arm mari-arm-l">
         <path d="M40 96 Q29 110 30 126 Q34 130 37 126 Q37 112 44 102 Z" fill={SKIN} />
+        <circle cx="31" cy="134" r="7.5" fill={PINK} strokeWidth="2.5" />
+        <circle cx="31" cy="134" r="4" fill="#fffdf8" strokeWidth="1.2" />
+        <path d="M29.5 132.5 L32.5 132.5 L30.5 136" strokeWidth="1.2" />
+        <circle cx="33" cy="127" r="3.8" fill={SKIN} strokeWidth="2.5" />
       </g>
-      <g className="mari-arm mari-arm-r">
+
+      {/* braço direito andando: microfone abaixado na mão */}
+      <g className="mari-arm mari-arm-r mari-mic-down">
         <path d="M80 96 Q91 110 90 124 Q86 128 83 124 Q83 112 76 102 Z" fill={SKIN} />
-        {/* coco com canudinho */}
-        <path d="M95 98 L92 122" stroke="#fffdf8" strokeWidth="3" />
-        <path d="M95 98 L92 122" strokeWidth="1.5" />
-        <ellipse cx="90" cy="134" rx="11" ry="12" fill="#86ad4c" />
-        <path d="M82 125 Q90 121 98 125 Q90 129 82 125 Z" fill="#d99a5b" strokeWidth="2" />
-        <path d="M84 138 Q86 142 89 141" stroke="#5e7d2e" strokeWidth="2" />
-        <circle cx="86" cy="127" r="4" fill={SKIN} strokeWidth="2.5" />
+        <Mic x={87} y={118} angle={10} />
+        <circle cx="87" cy="126" r="3.8" fill={SKIN} strokeWidth="2.5" />
       </g>
 
       {/* perninhas com tênis branco */}
@@ -71,7 +86,14 @@ function Parts() {
         fill={HAIR}
       />
 
-      {/* sobrancelhas, olhinhos (olhando pro lado que anda), bochecha e sorriso */}
+      {/* chapéu de festa rosa, meio de ladinho */}
+      <g transform="rotate(12 62 24)">
+        <path d="M49 25 L62 -8 L75 25 Q62 29 49 25 Z" fill={PINK} />
+        <path d="M55 13 L60 17 M63 4 L67 8 M60 22 L65 24" stroke="#ffc2de" strokeWidth="2.5" />
+        <circle cx="62" cy="-8" r="5" fill="#f6bdd5" />
+      </g>
+
+      {/* sobrancelhas, olhinhos, bochecha */}
       <path d="M44 51 Q49 48 54 50 M66 50 Q71 48 76 51" strokeWidth="2.5" />
       <ellipse cx="51" cy="60" rx="3.6" ry="4.8" fill={INK} />
       <ellipse cx="71" cy="60" rx="3.6" ry="4.8" fill={INK} />
@@ -80,11 +102,20 @@ function Parts() {
       <circle cx="43" cy="69" r="4.5" fill="#f4a9c4" stroke="none" />
       <circle cx="77" cy="69" r="4.5" fill="#f4a9c4" stroke="none" />
       <path d="M60 64 Q61 67 59.5 68" strokeWidth="2" />
-      <path d="M54 73 Q60 78 66 73" strokeWidth="2.5" />
 
-      {/* lacinho rosa */}
-      <path d="M78 30 L71 25 L72 35 Z M78 30 L86 24 L85 35 Z" fill={PINK} strokeWidth="2.5" />
-      <circle cx="78" cy="30" r="2.5" fill="#f6bdd5" strokeWidth="2" />
+      {/* boca: sorriso andando; abre e fecha falando no microfone */}
+      <path className="mari-smile" d="M54 73 Q60 78 66 73" strokeWidth="2.5" />
+      <g className="mari-mouth-talk">
+        <ellipse cx="59" cy="75" rx="3.6" ry="3" fill="#8a2f45" strokeWidth="2.2" />
+      </g>
+
+      {/* braço direito falando: dobrado, microfone pertinho da boca */}
+      <g className="mari-mic-up">
+        <path d="M80 98 L91 113 L76 92" strokeWidth="10" />
+        <path d="M80 98 L91 113 L76 92" stroke={SKIN} strokeWidth="5.5" />
+        <Mic x={70} y={84} angle={-35} />
+        <circle cx="75" cy="91" r="3.8" fill={SKIN} strokeWidth="2.5" />
+      </g>
     </>
   )
 }
@@ -104,8 +135,20 @@ function medirTrilha(el) {
   el.style.width = `${Math.max(0, (fim - ini) / z - 6)}px`
 }
 
+// avisa quando a voz começa/termina de falar (evento disparado pelo speak() do sfx.js)
+function useFalando() {
+  const [falando, setFalando] = useState(false)
+  useEffect(() => {
+    const on = (e) => setFalando(!!e.detail)
+    window.addEventListener('bingo-voz', on)
+    return () => window.removeEventListener('bingo-voz', on)
+  }, [])
+  return falando
+}
+
 export default function Mari({ className }) {
   const trilha = useRef(null)
+  const falando = useFalando()
   useLayoutEffect(() => {
     const el = trilha.current
     if (!el) return
@@ -121,7 +164,7 @@ export default function Mari({ className }) {
   }, [])
 
   return (
-    <div ref={trilha} className={`mari-track ${className || ''}`} aria-hidden="true">
+    <div ref={trilha} className={`mari-track${falando ? ' falando' : ''} ${className || ''}`} aria-hidden="true">
       <div className="mari">
         <div className="mari-flip">
           <svg

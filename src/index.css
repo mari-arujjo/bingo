@@ -234,6 +234,269 @@ button:disabled {
   animation: peek 6s ease-in-out infinite;
 }
 
+/* gatinho tigrado de coleira vermelha, sentado no cantinho de cima do papel do "saiu o...", lambendo a patinha */
+.cat-lick {
+  width: 92px;
+  left: -14px;
+  bottom: calc(100% - 6px);
+  z-index: 3;
+}
+.cat-tabby .lick-head {
+  transform-origin: 60px 84px;
+  animation: lick-head 7s ease-in-out infinite;
+}
+.cat-tabby .lick-paw-move {
+  transform-origin: 78px 106px;
+  animation: lick-paw 7s ease-in-out infinite;
+}
+.cat-tabby .lick-paw-up,
+.cat-tabby .lick-eyes-closed {
+  opacity: 0;
+  animation: lick-on 7s step-end infinite;
+}
+.cat-tabby .lick-paw-down {
+  animation: lick-off 7s step-end infinite;
+}
+.cat-tabby .lick-eyes-open {
+  animation: lick-eyes-open 7s step-end infinite;
+}
+.cat-tabby .lick-tongue {
+  opacity: 0;
+  animation: lick-tongue 7s step-end infinite;
+}
+@keyframes lick-on {
+  0% { opacity: 0; }
+  36% { opacity: 1; }
+  82% { opacity: 0; }
+}
+@keyframes lick-off {
+  0% { opacity: 1; }
+  36% { opacity: 0; }
+  82% { opacity: 1; }
+}
+/* pisca uma vez antes de começar a lamber */
+@keyframes lick-eyes-open {
+  0% { opacity: 1; }
+  16% { opacity: 0; }
+  18% { opacity: 1; }
+  36% { opacity: 0; }
+  82% { opacity: 1; }
+}
+@keyframes lick-tongue {
+  0% { opacity: 0; }
+  41% { opacity: 1; }
+  45% { opacity: 0; }
+  49% { opacity: 1; }
+  53% { opacity: 0; }
+  57% { opacity: 1; }
+  61% { opacity: 0; }
+  65% { opacity: 1; }
+  69% { opacity: 0; }
+  73% { opacity: 1; }
+  77% { opacity: 0; }
+}
+@keyframes lick-head {
+  0%, 30% { transform: rotate(0deg); }
+  36% { transform: rotate(7deg); }
+  41% { transform: rotate(11deg) translateY(2px); }
+  45% { transform: rotate(6deg); }
+  49% { transform: rotate(11deg) translateY(2px); }
+  53% { transform: rotate(6deg); }
+  57% { transform: rotate(11deg) translateY(2px); }
+  61% { transform: rotate(6deg); }
+  65% { transform: rotate(11deg) translateY(2px); }
+  69% { transform: rotate(6deg); }
+  73% { transform: rotate(11deg) translateY(2px); }
+  78% { transform: rotate(7deg); }
+  84%, 100% { transform: rotate(0deg); }
+}
+@keyframes lick-paw {
+  0%, 36% { transform: rotate(0deg); }
+  41% { transform: rotate(-4deg) translateY(-1px); }
+  45% { transform: rotate(0deg); }
+  49% { transform: rotate(-4deg) translateY(-1px); }
+  53% { transform: rotate(0deg); }
+  57% { transform: rotate(-4deg) translateY(-1px); }
+  61% { transform: rotate(0deg); }
+  65% { transform: rotate(-4deg) translateY(-1px); }
+  69% { transform: rotate(0deg); }
+  73% { transform: rotate(-4deg) translateY(-1px); }
+  78%, 100% { transform: rotate(0deg); }
+}
+
+/* gatinho branco do papel: cochila cabeceando e acorda num susto a cada bolinha */
+.cat-doze .lick-paw-up,
+.cat-doze .lick-tongue,
+.cat-doze .lick-eyes-open {
+  opacity: 0;
+}
+.cat-doze .lick-head {
+  transform-origin: 60px 84px;
+  animation: doze-nod 4.5s ease-in-out infinite;
+}
+.cat-doze .doze-z path {
+  opacity: 0;
+  animation: doze-z 3s ease-out infinite;
+}
+.cat-doze .doze-z .z2 { animation-delay: 1s; }
+.cat-doze .doze-z .z3 { animation-delay: 2s; }
+/* acorda (olhos abertos, olha pra bolinha), boceja e volta a dormir */
+.cat-tabby .doze-yawn {
+  display: none;
+}
+.cat-doze .doze-yawn {
+  opacity: 0;
+  transform-origin: 60px 68px;
+}
+.cat-doze.awake .doze-z { opacity: 0; }
+.cat-doze.awake .lick-eyes-open {
+  animation: doze-awake-eyes 3.2s step-end;
+}
+.cat-doze.awake .lick-eyes-closed {
+  animation: doze-awake-eyes-closed 3.2s step-end;
+}
+.cat-doze.awake .doze-mouth {
+  animation: doze-awake-mouth 3.2s step-end;
+}
+.cat-doze.awake .doze-yawn {
+  animation: doze-yawn 3.2s ease-in-out;
+}
+.cat-doze.awake .lick-head {
+  animation: doze-wake 3.2s ease-in-out;
+}
+@keyframes doze-nod {
+  0%, 15% { transform: rotate(0deg); }
+  /* cabeça vai caindo devagarinho... */
+  70% { transform: translateY(5px) rotate(-7deg); }
+  /* ...e levanta num pulinho */
+  74% { transform: translateY(-3px) rotate(1deg); }
+  80%, 100% { transform: rotate(0deg); }
+}
+@keyframes doze-z {
+  0% { opacity: 0; transform: translate(-6px, 6px); }
+  25% { opacity: 1; }
+  100% { opacity: 0; transform: translate(4px, -10px); }
+}
+@keyframes doze-wake {
+  0% { transform: translateY(-7px) scale(1.06); }
+  8% { transform: translateY(0) scale(1); }
+  /* olha pra bolinha que saiu (à direita) */
+  16%, 44% { transform: rotate(6deg); }
+  52% { transform: rotate(0deg); }
+  /* bocejão espichando a cabeça */
+  62%, 80% { transform: translateY(-3px) rotate(-4deg) scale(1.04, 1.07); }
+  92%, 100% { transform: rotate(0deg); }
+}
+@keyframes doze-awake-eyes {
+  0% { opacity: 1; }
+  52% { opacity: 0; }
+}
+@keyframes doze-awake-eyes-closed {
+  0% { opacity: 0; }
+  52% { opacity: 1; }
+}
+@keyframes doze-awake-mouth {
+  0% { opacity: 1; }
+  55% { opacity: 0; }
+  89% { opacity: 1; }
+}
+@keyframes doze-yawn {
+  0%, 54% { opacity: 0; transform: scale(0.3); }
+  57% { opacity: 1; transform: scale(0.5); }
+  64%, 80% { opacity: 1; transform: scale(1); }
+  87% { opacity: 1; transform: scale(0.3); }
+  89%, 100% { opacity: 0; transform: scale(0.3); }
+}
+
+/* gatinho preto: rabo balançando e orelha tremendo */
+.cat-wag .cat-tail {
+  transform-origin: 88px 128px;
+  animation: tail-wag 3.2s ease-in-out infinite;
+}
+.cat-wag .cat-ear {
+  transform-origin: 82px 42px;
+  animation: ear-twitch 5s ease-in-out infinite;
+}
+
+/* gatinhos rajado e preto: no BINGO! sobem por cima do escurecido, arregalam os olhos, pulam e soltam coraçõezinhos
+   (o rajado para de lamber; o preto abana o rabo rapidinho) */
+.decor-front.party {
+  z-index: 11;
+}
+.cat-party .party-hearts {
+  opacity: 0;
+}
+.party .cat-party {
+  animation: party-hop 0.7s ease-in-out infinite;
+}
+.party .cat-party .lick-head,
+.party .cat-party .lick-paw-move {
+  animation: none;
+}
+.party .cat-party .lick-paw-up,
+.party .cat-party .lick-tongue,
+.party .cat-party .lick-eyes-closed {
+  animation: none;
+  opacity: 0;
+}
+.party .cat-party .lick-paw-down,
+.party .cat-party .lick-eyes-open {
+  animation: none;
+  opacity: 1;
+}
+.party .cat-party .lick-eyes-open {
+  transform-origin: 60px 55px;
+  transform: scale(1.2);
+}
+.party .cat-party .cat-eyes {
+  transform-origin: 60px 55px;
+  transform: scale(1.25);
+}
+.party .cat-party .cat-tail {
+  animation-duration: 0.5s;
+}
+/* o .cat-right fica espelhado e inclinado, então o pulo dele mantém essa base */
+.party .cat-right.cat-party {
+  animation-name: party-hop-mirror;
+}
+.party .cat-party .party-hearts {
+  opacity: 1;
+}
+.party .cat-party .party-hearts path {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+  animation: party-heart 1.6s ease-out infinite;
+}
+.party .cat-party .party-hearts .h2 { animation-delay: 0.5s; }
+.party .cat-party .party-hearts .h3 { animation-delay: 1s; }
+@keyframes tail-wag {
+  0%, 100% { transform: rotate(-6deg); }
+  50% { transform: rotate(10deg); }
+}
+@keyframes ear-twitch {
+  0%, 78% { transform: rotate(0deg); }
+  80% { transform: rotate(-14deg); }
+  82% { transform: rotate(4deg); }
+  84% { transform: rotate(-10deg); }
+  87%, 100% { transform: rotate(0deg); }
+}
+@keyframes party-hop-mirror {
+  0%, 100% { transform: scaleX(-1) rotate(-6deg) translateY(0); }
+  35% { transform: scaleX(-1) rotate(-6deg) translateY(-26px) scale(1.04, 0.97); }
+  70% { transform: scaleX(-1) rotate(-6deg) translateY(0) scale(1.08, 0.9); }
+}
+@keyframes party-hop {
+  0%, 100% { transform: translateY(0); }
+  35% { transform: translateY(-30px) scale(1.04, 0.97); }
+  70% { transform: translateY(0) scale(1.08, 0.9); }
+}
+@keyframes party-heart {
+  0% { opacity: 0; transform: translateY(6px) scale(0.6); }
+  20% { opacity: 1; transform: translateY(0) scale(1); }
+  100% { opacity: 0; transform: translateY(-24px) scale(1.1); }
+}
+
 /* ---------- bonequinha da Mari passeando ---------- */
 .mari-track {
   position: fixed;
@@ -280,6 +543,36 @@ button:disabled {
 }
 .mari-arm {
   animation-name: mari-swing-arm;
+}
+/* falando no microfone: para de andar, levanta o microfone até a boca e mexe a boquinha */
+.mari-mic-up,
+.mari-mouth-talk {
+  opacity: 0;
+}
+.mari-track.falando .mari,
+.mari-track.falando .mari-flip {
+  animation-play-state: paused;
+}
+.mari-track.falando .mari-body,
+.mari-track.falando .mari-leg,
+.mari-track.falando .mari-arm {
+  animation: none;
+}
+.mari-track.falando .mari-mic-down,
+.mari-track.falando .mari-smile {
+  opacity: 0;
+}
+.mari-track.falando .mari-mic-up {
+  opacity: 1;
+}
+.mari-track.falando .mari-mouth-talk {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: mari-talk 0.26s ease-in-out infinite alternate;
+}
+@keyframes mari-talk {
+  from { opacity: 1; transform: scaleY(0.35); }
+  to { opacity: 1; transform: scaleY(1.1); }
 }
 @keyframes mari-walk {
   0% { left: 0; }
@@ -931,6 +1224,31 @@ button:disabled {
   animation-iteration-count: infinite;
 }
 
+.confetti .burst {
+  position: absolute;
+  bottom: -10px;
+  opacity: 0;
+  animation: confetti-burst ease-out forwards;
+}
+/* sobe em leque a partir do canto e depois cai girando */
+@keyframes confetti-burst {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) rotate(0deg);
+  }
+  35% {
+    opacity: 1;
+    transform: translate(var(--dx), var(--dy)) rotate(calc(var(--spin) * 0.4));
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(var(--dx) * 1.35), calc(var(--dy) + 75vh)) rotate(var(--spin));
+  }
+}
+
 /* ---------- animações ---------- */
 @keyframes wiggle {
   0%,
@@ -1069,10 +1387,21 @@ button:disabled {
   }
 }
 
+@media (max-width: 600px) {
+  .cat-lick {
+    display: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .balloon-wrap,
   .cat-stretchy .pose-sit,
   .cat-stretchy .pose-stretch,
+  .cat-tabby *,
+  .cat-doze *,
+  .cat-wag *,
+  .party .cat-party,
+  .party .cat-party *,
   .mari,
   .mari-flip,
   .mari-body,

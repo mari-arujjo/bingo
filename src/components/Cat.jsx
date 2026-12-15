@@ -2,21 +2,36 @@
 const INK = '#1d1a1a'
 const PINK = '#e2589b'
 
-function Head({ fill, stripes, hat, sleepy }) {
+// wag: orelha separada da cabeça, pra poder tremer.
+// (no Cat) party: no BINGO! pula e solta coraçõezinhos, igual ao gatinho rajado.
+function Head({ fill, stripes, hat, sleepy, wag }) {
   return (
     <>
-      <path d="M30 50 L27 16 L49 33 Q60 29 71 33 L93 16 L90 50 Q97 71 80 81 Q60 90 40 81 Q23 71 30 50 Z" fill={fill} />
-      <path d="M33 24 L44 34 M87 24 L76 34" stroke={PINK} strokeWidth="3" />
+      {wag ? (
+        <>
+          <g className="cat-ear">
+            <path d="M70 34 L93 16 L90 50 Z" fill={fill} />
+            <path d="M87 24 L77 33" stroke={PINK} strokeWidth="3" />
+          </g>
+          <path d="M30 50 L27 16 L49 33 Q60 29 71 33 Q86 35 90 50 Q97 71 80 81 Q60 90 40 81 Q23 71 30 50 Z" fill={fill} />
+          <path d="M33 24 L44 34" stroke={PINK} strokeWidth="3" />
+        </>
+      ) : (
+        <>
+          <path d="M30 50 L27 16 L49 33 Q60 29 71 33 L93 16 L90 50 Q97 71 80 81 Q60 90 40 81 Q23 71 30 50 Z" fill={fill} />
+          <path d="M33 24 L44 34 M87 24 L76 34" stroke={PINK} strokeWidth="3" />
+        </>
+      )}
       {stripes && <path d="M54 37 L55 45 M60 35 L60 44 M66 37 L65 45" />}
       {sleepy ? (
         <path d="M43 56 Q48 60 53 56 M67 56 Q72 60 77 56" />
       ) : (
-        <>
+        <g className="cat-eyes">
           <ellipse cx="48" cy="55" rx="4" ry="5.5" fill={INK} />
           <ellipse cx="72" cy="55" rx="4" ry="5.5" fill={INK} />
           <circle cx="49.5" cy="53" r="1.5" fill="#fff" stroke="none" />
           <circle cx="73.5" cy="53" r="1.5" fill="#fff" stroke="none" />
-        </>
+        </g>
       )}
       <circle cx="42" cy="66" r="5" fill="#f6bdd5" stroke="none" />
       <circle cx="78" cy="66" r="5" fill="#f6bdd5" stroke="none" />
@@ -46,7 +61,9 @@ function Body({ fill, variant }) {
   }
   return (
     <>
-      <path d="M88 128 Q120 122 112 92 Q108 80 99 86" fill="none" strokeWidth="5" />
+      <g className="cat-tail">
+        <path d="M88 128 Q120 122 112 92 Q108 80 99 86" fill="none" strokeWidth="5" />
+      </g>
       <path d="M40 78 Q22 100 30 132 L90 132 Q98 100 80 78 Z" fill={fill} />
       <path d="M52 132 L52 112 M68 132 L68 112" />
     </>
@@ -71,7 +88,7 @@ function Stretch({ fill, stripes }) {
   )
 }
 
-export default function Cat({ variant = 'sit', fill = '#fffdf8', stripes, hat, sleepy, className, style }) {
+export default function Cat({ variant = 'sit', fill = '#fffdf8', stripes, hat, sleepy, wag, party, className, style }) {
   const h = variant === 'peek' ? 96 : 138
   if (variant === 'stretchy') {
     const sit = (
@@ -107,12 +124,12 @@ export default function Cat({ variant = 'sit', fill = '#fffdf8', stripes, hat, s
   const parts = (
     <>
       <Body fill={fill} variant={variant} />
-      <Head fill={fill} stripes={stripes} hat={hat} sleepy={sleepy} />
+      <Head fill={fill} stripes={stripes} hat={hat} sleepy={sleepy} wag={wag} />
     </>
   )
   return (
     <svg
-      className={`cat ${className || ''}`}
+      className={`cat${wag ? ' cat-wag' : ''}${party ? ' cat-party' : ''} ${className || ''}`}
       style={style}
       viewBox={`4 -6 112 ${h + 6}`}
       fill="none"
@@ -124,6 +141,13 @@ export default function Cat({ variant = 'sit', fill = '#fffdf8', stripes, hat, s
     >
       <g className="cat-outline">{parts}</g>
       {parts}
+      {party && (
+        <g className="party-hearts" fill={PINK} strokeWidth="1.8">
+          <path className="h1" d="M14 40 C14 35 20 35 20 39 C20 35 26 35 26 40 C26 45 20 48 20 51 C20 48 14 45 14 40 Z" />
+          <path className="h2" d="M96 26 C96 21 102 21 102 25 C102 21 108 21 108 26 C108 31 102 34 102 37 C102 34 96 31 96 26 Z" />
+          <path className="h3" d="M54 -6 C54 -11 60 -11 60 -7 C60 -11 66 -11 66 -6 C66 -1 60 2 60 5 C60 2 54 -1 54 -6 Z" />
+        </g>
+      )}
     </svg>
   )
 }

@@ -3,6 +3,7 @@ import Cage from './components/Cage.jsx'
 import Decor from './components/Decor.jsx'
 import Cat from './components/Cat.jsx'
 import Mari from './components/Mari.jsx'
+import TabbyCat from './components/TabbyCat.jsx'
 import { bestFemale, createSfx, isFemale, ptVoices, speak } from './sfx.js'
 import { THEMES, createMusic } from './music.js'
 
@@ -118,14 +119,51 @@ function Confetti() {
         left: Math.random() * 100,
         delay: Math.random() * 2.5,
         dur: 2.8 + Math.random() * 2.5,
-        color: ['#e2589b', '#f6bdd5', '#c9c9d1', '#1d1a1a', '#ffffff', '#b3306f'][i % 6],
+        color: ['#e2589b', '#f6bdd5', '#c9c9d1', '#d9a93c', '#ffffff', '#b3306f'][i % 6],
         rot: Math.random() * 360,
         w: 6 + Math.random() * 8,
       })),
     [],
   )
+  // explosão: sai dos cantos de baixo, sobe em leque e cai
+  const burst = useMemo(
+    () =>
+      Array.from({ length: 70 }, (_, i) => {
+        const side = i % 2 ? 1 : -1
+        return {
+          side,
+          dx: side * -(10 + Math.random() * 45),
+          dy: -(45 + Math.random() * 45),
+          delay: Math.random() * 0.25,
+          dur: 2.2 + Math.random() * 1.2,
+          color: ['#e2589b', '#f6bdd5', '#d9a93c', '#ffffff', '#b3306f', '#c9c9d1'][i % 6],
+          spin: (Math.random() < 0.5 ? -1 : 1) * (360 + Math.random() * 720),
+          w: 7 + Math.random() * 8,
+          round: i % 5 === 0,
+        }
+      }),
+    [],
+  )
   return (
     <div className="confetti">
+      {burst.map((p, i) => (
+        <b
+          key={`b${i}`}
+          className="burst"
+          style={{
+            [p.side < 0 ? 'left' : 'right']: '-10px',
+            background: p.color,
+            width: p.w,
+            height: p.round ? p.w : p.w * 0.45,
+            borderRadius: p.round ? '50%' : 2,
+            animationDelay: `${p.delay}s`,
+            animationDuration: `${p.dur}s`,
+            '--dx': `${p.dx}vw`,
+            '--dy': `${p.dy}vh`,
+            '--spin': `${p.spin}deg`,
+          }}
+        />
+      ))}
       {pieces.map((p, i) => (
         <i
           key={i}
@@ -152,6 +190,8 @@ export default function App() {
   const { soundOn, voiceOn, voiceURI, autoSecs } = settings
   const set = (patch) => setSettings((s) => ({ ...s, ...patch }))
   const [bingo, setBingo] = useState(false)
+  const bingoRef = useRef(false)
+  bingoRef.current = bingo
   const [panel, setPanel] = useState(false)
   const [qty, setQty] = useState(() => String(load().max))
   const [voices, setVoices] = useState([])
@@ -299,6 +339,16 @@ export default function App() {
 
   const onClack = useCallback((v) => soundOn && sfx.current?.click(v), [soundOn])
 
+  // abre a tela de BINGO! com som de festa (o confete vem junto com a tela)
+  const openBingo = useCallback(() => {
+    setBingo(true)
+    if (!soundOn) return
+    if (!sfx.current) sfx.current = createSfx()
+    sfx.current?.resume()
+    sfx.current?.cheer()
+    music.current?.duck(4)
+  }, [soundOn])
+
   useEffect(() => {
     const onKey = (e) => {
       if (e.repeat) return
@@ -308,10 +358,15 @@ export default function App() {
         spin()
       }
       if (e.code === 'Escape') setBingo(false)
+      // Shift abre o BINGO! (e fecha, se já estiver aberto)
+      if (e.key === 'Shift') {
+        if (bingoRef.current) setBingo(false)
+        else openBingo()
+      }
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [spin])
+  }, [spin, openBingo])
 
   const newGame = (newMax = max) => {
     if (drawn.length && !window.confirm('Começar um jogo novo? Os números sorteados vão ser apagados.')) return
@@ -344,7 +399,7 @@ export default function App() {
 
   return (
     <>
-      <Decor />
+      <Decor bingo={bingo} />
       <Mari />
       <main className="app">
         <section className="left">
@@ -379,6 +434,7 @@ export default function App() {
           <div className="now-row">
             <div className="reveal-card">
               <span className="tape tape-c" />
+              <TabbyCat white doze wakeKey={revealKey} className="cat-lick" />
               <p className="reveal-label">{last ? 'saiu o...' : 'bora começar?'}</p>
               {last ? (
                 <div key={revealKey} className={`big-ball${revealKey ? ' pop' : ''}`}>
@@ -411,7 +467,7 @@ export default function App() {
                 ))}
               </div>
               {auto && <Timer secs={Math.max(1, autoSecs)} nextAt={nextAt} countdown={countdown} spinning={spinning} />}
-              <button className="btn-bingo" onClick={() => setBingo(true)}>
+              <button className="btn-bingo" onClick={openBingo} title="atalho: Shift">
                 BINGO!
               </button>
             </div>
@@ -554,7 +610,7 @@ export default function App() {
           <div className="bingo-card">
             <h2>BINGO!!!</h2>
             <p>confere a cartela aí 👀</p>
-            <small>toca em qualquer lugar pra voltar</small>
+            <small>toca em qualquer lugar (ou Shift) pra voltar</small>
           </div>
         </div>
       )}

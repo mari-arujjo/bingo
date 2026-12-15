@@ -80,35 +80,6 @@ export const THEMES = [
     },
   },
   {
-    id: 'caixinha',
-    name: 'Caixinha de música',
-    desc: 'fofinha e delicada',
-    bpm: 96,
-    step(a, s, bar, t, sd) {
-      const arps = [
-        [60, 64, 67, 72],
-        [57, 60, 64, 69],
-        [53, 57, 60, 65],
-        [55, 59, 62, 67],
-      ]
-      const order = [0, 1, 2, 3, 2, 1, 0, 1]
-      const c = bar % 4
-      if (s % 2 === 0) a.bell(t, hz(arps[c][order[s / 2]] + 12), 0.07)
-      if (s === 0 || s === 8) a.tone(t, hz(arps[c][0] - 12), sd * 7, { type: 'sine', gain: 0.16 })
-      playMelody(
-        [
-          [[0, 84, 4], [4, 79, 4], [8, 76, 4], [12, 79, 4]],
-          [[0, 81, 6], [6, 79, 2], [8, 76, 8]],
-          [[0, 77, 4], [4, 76, 4], [8, 72, 4], [12, 74, 4]],
-          [[0, 74, 8], [8, 71, 4], [12, 79, 4]],
-        ],
-        c,
-        s,
-        (n) => a.bell(t, hz(n + 12), 0.1),
-      )
-    },
-  },
-  {
     id: 'quermesse',
     name: 'Quermesse',
     desc: 'clima de festa junina',
