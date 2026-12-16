@@ -1363,6 +1363,20 @@ button:disabled {
   .cat-top {
     width: 80px;
   }
+  /* menus de música/voz: abrem em cima da barra inteira (e não do botão), pra não sair da tela */
+  .toolbar {
+    position: relative;
+  }
+  .voice-pick {
+    position: static;
+  }
+  .voice-menu,
+  .music-menu {
+    left: 0;
+    right: 0;
+    width: auto;
+    max-width: 420px;
+  }
 }
 @media (max-width: 900px) {
   .app {
