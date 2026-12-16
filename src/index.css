@@ -226,10 +226,12 @@ button:disabled {
   96%, 100% { transform: rotate(5deg); }
 }
 .board-cat {
+  position: relative;
   width: 110px;
-  right: 70px;
-  top: -84px;
-  z-index: 3;
+  min-width: 70px;
+  flex: 0 1 110px;
+  margin-bottom: -38px;
+  pointer-events: none;
   transform-origin: bottom center;
   animation: peek 6s ease-in-out infinite;
 }
@@ -632,9 +634,10 @@ button:disabled {
 
 .btn-spin {
   margin-top: 6px;
-  padding: 10px 64px 14px;
+  padding: 4px 44px 8px;
   font-family: var(--script);
-  font-size: 48px;
+  font-size: 40px;
+  line-height: 1.25;
   background: var(--pink);
   color: #fff;
   border: 3px solid var(--ink);
@@ -772,6 +775,7 @@ button:disabled {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
+  margin-bottom: 16px; /* respiro mínimo até o botão BINGO! (em tela estreita o auto vira zero) */
 }
 .history-empty {
   font-size: 20px;
@@ -800,9 +804,17 @@ button:disabled {
   background: radial-gradient(circle at 34% 28%, #fff 0%, #fbe0ec 45%, #e9a6c6 100%);
 }
 
-.btn-bingo {
-  align-self: flex-start;
+/* botão BINGO! + gato rosa do lado; o gato desce até a beiradinha do painel logo abaixo */
+.bingo-row {
   margin-top: auto;
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  position: relative;
+  z-index: 3;
+}
+.btn-bingo {
+  flex: none;
   padding: 6px 28px 8px;
   font-family: var(--round);
   font-weight: 700;
@@ -1383,7 +1395,7 @@ button:disabled {
     gap: 3px;
   }
   .btn-spin {
-    font-size: 40px;
+    font-size: 34px;
   }
 }
 

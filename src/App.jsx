@@ -19,6 +19,21 @@ const labelOf = (n, max) => {
   return l ? `${l}, ${n}` : `${n}`
 }
 
+// tablet/celular: tela até 1100px ou tela de toque. Lá a gente tira o brilho de fundo,
+// a bonequinha andando e os gatinhos (fica só o rosa do painel), porque animação demais trava.
+const LITE_QUERY = '(max-width: 1100px), (pointer: coarse)'
+function useMedia(query) {
+  const [match, setMatch] = useState(() => window.matchMedia(query).matches)
+  useEffect(() => {
+    const mq = window.matchMedia(query)
+    const on = () => setMatch(mq.matches)
+    on()
+    mq.addEventListener('change', on)
+    return () => mq.removeEventListener('change', on)
+  }, [query])
+  return match
+}
+
 function pickRandom(arr) {
   const a = new Uint32Array(1)
   crypto.getRandomValues(a)
@@ -57,7 +72,6 @@ function Board({ max, drawn, last }) {
     <div className={`board ${max === 75 ? 'board-75' : 'board-grid'}`}>
       <span className="tape tape-a" />
       <span className="tape tape-b" />
-      <Cat variant="peek" fill="#fbe0ec" className="board-cat" />
       {rows.map((row, ri) => (
         <div className="board-row" key={ri}>
           {row.tag && <span className="board-tag">{row.tag}</span>}
@@ -183,6 +197,9 @@ function Confetti() {
 }
 
 export default function App() {
+  const lite = useMedia(LITE_QUERY)
+  // o globo é um desenho animado o tempo todo: só aparece com tela de 900px pra cima
+  const noCage = useMedia('(max-width: 899.98px)')
   const [game, setGame] = useState(load)
   const [spinning, setSpinning] = useState(false)
   const [revealKey, setRevealKey] = useState(0)
@@ -309,6 +326,13 @@ export default function App() {
     }
   }, [soundOn, voiceOn, voiceURI, max])
 
+  // sem o globo (celular) ninguém avisa que a bolinha saiu: solta depois de um tempinho
+  useEffect(() => {
+    if (!spinning || !noCage) return
+    const t = setTimeout(onReleased, 700)
+    return () => clearTimeout(t)
+  }, [spinning, noCage, onReleased])
+
   // ---------- automático ----------
   const spinRef = useRef(spin)
   spinRef.current = spin
@@ -399,13 +423,15 @@ export default function App() {
 
   return (
     <>
-      <Decor bingo={bingo} />
-      <Mari />
+      <Decor bingo={bingo} lite={lite} />
+      {!lite && <Mari />}
       <main className="app">
         <section className="left">
-          <div className="cage-wrap">
-            <Cage spinning={spinning} ballCount={remaining.length} max={max} onReleased={onReleased} onClack={onClack} />
-          </div>
+          {!noCage && (
+            <div className="cage-wrap">
+              <Cage spinning={spinning} ballCount={remaining.length} max={max} onReleased={onReleased} onClack={onClack} />
+            </div>
+          )}
           <button className="btn-spin" onClick={spin} disabled={spinning || remaining.length === 0}>
             {remaining.length === 0 ? 'acabou!' : spinning ? 'girando...' : 'girar!'}
           </button>
@@ -434,7 +460,7 @@ export default function App() {
           <div className="now-row">
             <div className="reveal-card">
               <span className="tape tape-c" />
-              <TabbyCat white doze wakeKey={revealKey} className="cat-lick" />
+              {!lite && <TabbyCat white doze wakeKey={revealKey} className="cat-lick" />}
               <p className="reveal-label">{last ? 'saiu o...' : 'bora começar?'}</p>
               {last ? (
                 <div key={revealKey} className={`big-ball${revealKey ? ' pop' : ''}`}>
@@ -467,9 +493,13 @@ export default function App() {
                 ))}
               </div>
               {auto && <Timer secs={Math.max(1, autoSecs)} nextAt={nextAt} countdown={countdown} spinning={spinning} />}
-              <button className="btn-bingo" onClick={openBingo} title="atalho: Shift">
-                BINGO!
-              </button>
+              {/* gato rosa fica do lado do botão (e não preso no painel), assim nunca cobre o BINGO! */}
+              <div className="bingo-row">
+                <button className="btn-bingo" onClick={openBingo} title="atalho: Shift">
+                  BINGO!
+                </button>
+                <Cat variant="peek" fill="#fbe0ec" className="board-cat" />
+              </div>
             </div>
           </div>
 

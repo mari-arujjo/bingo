@@ -31,7 +31,6 @@ export function DoodleStar({ className, style }) {
     <svg className={className} style={style} viewBox="-8 -8 116 116" fill="none" strokeLinejoin="round" strokeLinecap="round">
       <path d={d} stroke="#fffdf8" strokeWidth="18" />
       <path d={d} stroke="#1f2236" strokeWidth="7" />
-      <path d="M40 40 L 60 62 M 58 40 L 42 62" stroke="#1f2236" strokeWidth="5" />
     </svg>
   )
 }
@@ -104,11 +103,12 @@ function Sparkles() {
 }
 
 // bingo: enquanto a tela de BINGO! está aberta, os gatinhos rajado e preto sobem por cima dela e comemoram
-export default function Decor({ bingo }) {
+// lite (tablet/celular): sem brilhinhos e sem gatinhos, pra não travar
+export default function Decor({ bingo, lite }) {
   return (
     <>
     <div className="decor" aria-hidden="true">
-      <Sparkles />
+      {!lite && <Sparkles />}
       <Balloons className="balloons-left" />
       <div className="stars">
         <DoodleStar style={{ width: 90, left: 40, top: 0 }} className="dstar" />
@@ -116,13 +116,15 @@ export default function Decor({ bingo }) {
         <DoodleStar style={{ width: 74, left: 95, top: 100, transform: 'rotate(10deg)' }} className="dstar" />
       </div>
       <Balloons className="balloons-right" />
-      <Cat variant="stretchy" fill="#d9d6dc" className="cat-top" />
+      {!lite && <Cat variant="stretchy" fill="#d9d6dc" className="cat-top" />}
     </div>
     {/* camada própria pros gatinhos rajado e preto: ficam acima do escurecido do BINGO! */}
-    <div className={`decor decor-front${bingo ? ' party' : ''}`} aria-hidden="true">
-      <TabbyCat hat party className="cat-left" />
-      <Cat fill="#6b6672" stripes wag party hat className="cat-right" />
-    </div>
+    {!lite && (
+      <div className={`decor decor-front${bingo ? ' party' : ''}`} aria-hidden="true">
+        <TabbyCat hat party className="cat-left" />
+        <Cat fill="#6b6672" stripes wag party hat className="cat-right" />
+      </div>
+    )}
     </>
   )
 }
