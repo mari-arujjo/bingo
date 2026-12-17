@@ -19,11 +19,13 @@ function Parts({ white, hat }) {
   return (
     <>
       {/* rabo com listrinhas */}
-      <path d="M88 128 Q120 122 112 92 Q108 80 99 86" strokeWidth="11" />
-      <path d="M88 128 Q120 122 112 92 Q108 80 99 86" stroke={fur} strokeWidth="5" />
-      {!white && (
-        <path d="M88 128 Q120 122 112 92 Q108 80 99 86" stroke={STRIPE} strokeWidth="5" strokeDasharray="3 7" strokeLinecap="butt" />
-      )}
+      <g className="tabby-tail">
+        <path d="M88 128 Q120 122 112 92 Q108 80 99 86" strokeWidth="11" />
+        <path d="M88 128 Q120 122 112 92 Q108 80 99 86" stroke={fur} strokeWidth="5" />
+        {!white && (
+          <path d="M88 128 Q120 122 112 92 Q108 80 99 86" stroke={STRIPE} strokeWidth="5" strokeDasharray="3 7" strokeLinecap="butt" />
+        )}
+      </g>
 
       {/* corpo */}
       <path d="M40 78 Q22 100 30 132 L90 132 Q98 100 80 78 Z" fill={fur} />

@@ -174,6 +174,17 @@ button:disabled {
   stroke-width: 13 !important;
   fill: #fffdf8 !important;
 }
+/* rabo é linha aberta: sem preenchimento (senão pinta o miolo da curva)
+   e borda proporcional ao traço grosso do rabo do tigrado (11 + 9) */
+.cat-outline .cat-tail *,
+.cat-outline .tabby-tail * {
+  fill: none !important;
+}
+.cat-outline .tabby-tail * {
+  stroke-width: 20 !important;
+  stroke-dasharray: none !important;
+  stroke-linecap: round !important;
+}
 .cat-left {
   width: 150px;
   left: 18px;
